@@ -1,0 +1,6 @@
+{
+  "name": "الرسوم التعليمي",
+  "description": "تطبيق تعليمي لرفع رسوم التلاميذ وتصحيحها من قبل الأستاذ عبر قاعدة بيانات سحابية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

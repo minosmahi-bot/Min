@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Registered student profile linked to their Google Auth UID",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Student first name (1-50 chars)"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Student last name (1-50 chars)"
+        },
+        "className": {
+          "type": "string",
+          "description": "Classroom / section name such as 3A (1-20 chars)"
+        },
+        "accessCode": {
+          "type": "string",
+          "description": "Generated student reference code (4-20 chars)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "firstName",
+        "lastName",
+        "className",
+        "accessCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Drawing": {
+      "title": "Drawing",
+      "description": "Educational drawing submission uploaded by a student for teacher grading",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student who uploaded the drawing"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Full display name of the student (1-100 chars)"
+        },
+        "className": {
+          "type": "string",
+          "description": "Classroom name of the student (1-20 chars)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the drawing submission (1-80 chars)"
+        },
+        "imageBase64": {
+          "type": "string",
+          "description": "Compressed JPEG image encoded as Base64 string (10-450000 chars)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "graded"],
+          "description": "Review status of the drawing"
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Numeric grade out of 20 assigned by the teacher (0-20)"
+        },
+        "teacherComment": {
+          "type": "string",
+          "description": "Optional feedback comment from the teacher (0-300 chars)"
+        },
+        "gradedBy": {
+          "type": "string",
+          "description": "UID or email of the teacher who graded the drawing"
+        },
+        "gradedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when graded via FieldValue.serverTimestamp()"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "className",
+        "title",
+        "imageBase64",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized teacher account marker managed via Firebase Console",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Teacher email address"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/students/{userId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Registered student profiles keyed by Firebase Auth UID"
+    },
+    "/drawings/{drawingId}": {
+      "schema": { "$ref": "#/entities/Drawing" },
+      "description": "Student drawing submissions and teacher grades"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized teacher accounts"
+    }
+  }
+}
